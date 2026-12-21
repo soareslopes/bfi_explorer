@@ -171,7 +171,18 @@ os.makedirs(PUB, exist_ok=True)
 for f in os.listdir(PUB):                       # nada do que la estava sobrevive
     os.remove(os.path.join(PUB, f))
 
-shutil.copyfile(os.path.join(SRC, 'bfi_municipios.csv'), os.path.join(PUB, 'bfi_municipios.csv'))
+# Copia do CSV com os nomes uniformizados pelo nome de 2025 (CAOP): a serie original de
+# 2018 traz grafias antigas (ex.: "Meda" em vez de "Mêda"). Os valores ficam intactos.
+NOME25 = {m['d']: m['n'] for m in municipios}
+_fim = '\r\n' if b'\r\n' in open(os.path.join(SRC, 'bfi_municipios.csv'), 'rb').read(4096) else '\n'
+with open(os.path.join(SRC, 'bfi_municipios.csv'), encoding='utf8', newline='') as fi, \
+     open(os.path.join(PUB, 'bfi_municipios.csv'), 'w', encoding='utf8', newline='') as fo:
+    rd = csv.DictReader(fi)
+    wr = csv.DictWriter(fo, fieldnames=rd.fieldnames, lineterminator=_fim)
+    wr.writeheader()
+    for row in rd:
+        row['municipio'] = NOME25.get(row['dtmn'], row['municipio'])
+        wr.writerow(row)
 
 PERMITIDAS = ['dtmn', 'municipio', 'ano', 'serie', 'c1_declive', 'c2_ambcon', 'c3_infraest',
               'c4_compolit', 'c5_utiliza', 'bfi', 'ranking']
@@ -179,6 +190,8 @@ for nome in ['bfi_2025.geojson', 'bfi_2018_original.geojson', 'bfi_2018_metodo20
     g = json.load(open(os.path.join(SRC, nome), encoding='utf8'))
     for f in g['features']:
         f['properties'] = {k: f['properties'][k] for k in PERMITIDAS if k in f['properties']}
+        if f['properties'].get('dtmn') in NOME25:
+            f['properties']['municipio'] = NOME25[f['properties']['dtmn']]
     with open(os.path.join(PUB, nome), 'w', encoding='utf8') as fh:
         json.dump(g, fh, ensure_ascii=False, separators=(',', ':'))
 

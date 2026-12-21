@@ -55,12 +55,17 @@ def label_of(key, lang):
     return PAGES[key][2] if lang == 'pt' else PAGES[key][3]
 
 
-LOGO = ('<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-        '<circle cx="8.5" cy="21.5" r="6" stroke="currentColor" stroke-width="2"/>'
-        '<circle cx="23.5" cy="21.5" r="6" stroke="currentColor" stroke-width="2"/>'
-        '<path d="M8.5 21.5 14 10h6l3.5 11.5M14 10h-3m3 0 4 11.5" stroke="currentColor" '
-        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle cx="20" cy="6.5" r="2.2" fill="currentColor"/></svg>')
+# Bicicleta de estrada: rodas, quadro em diamante, selim, garfo e guiador de corrida.
+BIKE_PATHS = ('<circle cx="97" cy="150" r="47"/><circle cx="277" cy="150" r="47"/>'
+              '<path d="M97 150 157 73H262L178 160Z"/><path d="M178 160 150 47"/>'
+              '<path d="M131 42H171"/><path d="M276 148 260 50"/><path d="M257 50H296"/>'
+              '<path d="M296 50C296 40 309 37 313 47 318 59 309 72 291 73"/>')
+LOGO = ('<svg viewBox="40 33 294 175" fill="none" stroke="currentColor" stroke-width="13" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BIKE_PATHS + '</svg>')
+# favicon: a mesma bicicleta numa caixa quadrada, traco mais grosso para 16 px
+_FAV = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -27 294 294" fill="none" stroke="#1d1d1f" '
+        'stroke-width="17" stroke-linecap="round" stroke-linejoin="round">' + BIKE_PATHS + '</svg>')
+FAVICON = 'data:image/svg+xml,' + _FAV.replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E').replace('"', "'")
 
 ICON_SUN = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             'stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
@@ -193,7 +198,7 @@ def page(lang, title, body, active='', up_assets='', up_lang='', alt_href='#',
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="''' + up_assets + '''assets/css/site.css''' + V + '''">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%9A%B2%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="''' + FAVICON + '''">
 <script>window.LANG = "''' + lang + '''";</script>
 ''' + extra_head + '''
 </head>

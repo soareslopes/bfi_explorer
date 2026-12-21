@@ -131,7 +131,7 @@ p { margin: 0 0 1em; }
   display: flex; align-items: center; gap: 10px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 650;
   letter-spacing: -.02em; text-decoration: none; color: var(--ink); white-space: nowrap; }
-.brand svg { width: 26px; height: 26px; flex: none; }
+.brand svg { width: auto; height: 22px; aspect-ratio: 294 / 175; flex: none; }
 .brand b { font-weight: 650; }
 .brand span { color: var(--ink-3); font-weight: 500; }
 .nav-links { display: flex; gap: 2px; margin-left: auto; align-items: center; }
