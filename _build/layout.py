@@ -154,11 +154,17 @@ def footer(lang, up_lang, up_site=''):
       '%s</p></div>'
       '%s'
       '</div><div class="ft-base">'
-      '<span>%s</span>'
+      '<div class="ft-logos" role="list" aria-label="%s">'
+      '<img role="listitem" src="%sassets/img/logo_urbinlab.png" alt="UrbinLab" loading="lazy">'
+      '<img role="listitem" src="%sassets/img/logo_fa.png" alt="Faculdade de Arquitectura, Universidade de Lisboa" loading="lazy">'
+      '<img role="listitem" src="%sassets/img/logo_pulsar.png" alt="Pulsar Urbanismo" loading="lazy">'
+      '<img role="listitem" src="%sassets/img/logo_prisma.png" alt="PRISMA" loading="lazy">'
+      '</div>'
       '<span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" '
       'rel="noopener">CC BY-NC-SA 4.0</a></span>'
       '</div></div></footer>'
-    ) % (up_lang, LOGO, TXT['blurb'][lang], TXT['citeLab'][lang], TXT['cite'][lang], ''.join(out), TXT['org'][lang])
+    ) % (up_lang, LOGO, TXT['blurb'][lang], TXT['citeLab'][lang], TXT['cite'][lang], ''.join(out),
+         TXT['org'][lang], up_site, up_site, up_site, up_site)
 
 
 def page(lang, title, body, active='', up_assets='', up_lang='', alt_href='#',

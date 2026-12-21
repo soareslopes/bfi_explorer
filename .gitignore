@@ -9,3 +9,6 @@ bfi_indicadores.csv
 bfi_full.csv
 fonte_contexto_*.geojson
 build_dados_site.py
+
+# Configuracao local do Claude Code
+.claude/

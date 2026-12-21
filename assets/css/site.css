@@ -396,6 +396,16 @@ footer.ft { background: var(--surface-1); border-top: 1px solid var(--line); pad
 .ft a { display: block; color: var(--ink-2); text-decoration: none; font-size: .88rem; padding: 3px 0; }
 .ft a:hover { color: var(--ink); text-decoration: underline; }
 .ft .cite { font-size: .84rem; color: var(--ink-2); max-width: 46ch; }
+/* logos das instituicoes na base do rodape: todas com a mesma altura, alinhadas ao centro,
+   sobre branco para se lerem tambem no tema escuro */
+.ft-logos { display: flex; align-items: center; gap: 16px 36px; flex-wrap: wrap;
+  padding: 14px 22px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.ft-logos img { display: block; height: 48px; width: auto; max-width: 100%; }
+@media (max-width: 480px) {
+  .ft-logos { justify-content: center; gap: 14px 24px; padding: 14px; }
+  .ft-logos img { height: 38px; }
+}
+.ft-base { align-items: center; }
 .ft-base { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line);
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   font-size: .82rem; color: var(--ink-3); }
