@@ -92,15 +92,16 @@ do mapa.
 ./_build/publicar.sh
 ```
 
-Gera o site, clona o repositório para uma pasta temporária, copia tudo por cima
-e mostra o que mudaria, sem enviar nada. Para publicar mesmo:
+Corre dentro deste clone: actualiza-o (`git pull`), gera o site e mostra o que
+mudaria, sem fazer commit nem enviar nada. Para publicar mesmo:
 
 ```bash
 ./_build/publicar.sh --enviar "o que mudou"
 ```
 
 O repositório é público, por isso o script recusa publicar se encontrar na pasta `dados/`
-algo fora dos cinco ficheiros permitidos ou rasto de colunas de detalhe. A marca de versão dos assets depende
+algo fora dos cinco ficheiros permitidos, ficheiros privados ou ligações simbólicas
+em qualquer sítio, ou rasto de colunas de detalhe. A marca de versão dos assets depende
 do conteúdo, por isso gerar duas vezes sem alterar nada produz exactamente o
 mesmo site e o script diz que não há nada a publicar.
 
@@ -108,7 +109,10 @@ O GitHub Pages leva cerca de um minuto a reconstruir.
 
 ## Regenerar
 
-Depois de mudar os dados em `_novo_site/dados_site/`:
+Os dados de origem estão na pasta privada `dados_site`, que nunca entra neste
+repositório. `1_dados.py` procura-a em `../dados_site`, ao lado do clone (pode ser
+uma ligação simbólica para a cópia partilhada), ou no caminho da variável `BFI_DADOS`.
+Depois de mudar os dados:
 
 ```bash
 python3 _build/1_dados.py && python3 _build/2_paginas.py
@@ -116,7 +120,7 @@ python3 _build/1_dados.py && python3 _build/2_paginas.py
 
 `1_dados.py` escreve `assets/js/data.js`, `assets/js/geo.js` e `assets/js/i18n.js`.
 `2_paginas.py` escreve todas as páginas HTML nas duas línguas, fichas incluídas.
-Os ficheiros de `dados/` são cópias dos de `_novo_site/dados_site/` para download, excepto `bfi_indicadores.csv`, que `1_dados.py` gera só com valores medidos e posição (sem normalização nem pesos).
+Os ficheiros de `dados/` são os cinco ficheiros públicos para download (BFI, as cinco dimensões e a posição), copiados ou reduzidos a partir de `dados_site`.
 
 ## Estrutura
 

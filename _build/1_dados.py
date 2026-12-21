@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Gera assets/js/data.js e assets/js/geo.js a partir de _novo_site/dados_site."""
+"""Gera assets/js/data.js e assets/js/geo.js a partir da pasta privada dados_site.
+
+A pasta dados_site nunca entra neste repositorio (e publico). Por omissao procura-se
+em ../dados_site, ao lado do repositorio; pode ser uma ligacao simbolica para a copia
+partilhada. Para outro sitio, definir BFI_DADOS=/caminho/para/dados_site.
+"""
 import json, csv, os, math, unicodedata, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import i18n
 SITE = os.path.dirname(HERE)
-SRC  = os.path.join(os.path.dirname(SITE), 'dados_site')
+SRC  = os.environ.get('BFI_DADOS') or os.path.join(os.path.dirname(SITE), 'dados_site')
+if not os.path.isfile(os.path.join(SRC, 'bfi_municipios.csv')):
+    sys.exit(f'ERRO: nao encontro os dados em {SRC}. Definir BFI_DADOS ou criar ../dados_site.')
 JS   = os.path.join(SITE, 'assets', 'js')
 os.makedirs(JS, exist_ok=True)
 

@@ -1,0 +1,11 @@
+# Sistema e Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# Dados privados: nunca entram neste repositorio publico
+dados_site/
+bfi_indicadores.csv
+bfi_full.csv
+fonte_contexto_*.geojson
+build_dados_site.py
