@@ -58,7 +58,7 @@ fi
 
 git commit --quiet -m "$MSG
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git push origin main
 echo "==> enviado. O Pages leva cerca de um minuto a reconstruir."
 echo "    $BASE"

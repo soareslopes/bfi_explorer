@@ -443,9 +443,9 @@ def pg_2025():
       <p class="eyebrow">''' + L('Capitais de distrito', 'District capitals') + '''</p>
       <h2>''' + L('As dezoito capitais', 'The eighteen capitals') + '''</h2>
       <p>''' + L('Lisboa e Porto destacam-se. Abaixo delas, nenhuma capital de distrito '
-                 'ultrapassa 3,4. Sete ficam abaixo da posição 100 no ranking nacional.',
+                 'ultrapassa 3,4. Seis ficam abaixo da posição 100 no ranking nacional.',
                  'Lisbon and Porto stand apart. Below them, no district capital goes above 3.4. '
-                 'Seven sit below rank 100 nationally.') + '''</p>
+                 'Six sit below rank 100 nationally.') + '''</p>
     </div>
     <div class="tbl-wrap">
       <table class="tbl"><thead><tr><th>#</th><th>''' + L('Capital', 'Capital') + '''</th>

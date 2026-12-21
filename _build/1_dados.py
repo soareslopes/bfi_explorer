@@ -15,9 +15,9 @@ DISTRITOS = {'01':'Aveiro','02':'Beja','03':'Braga','04':'Bragança','05':'Caste
  '12':'Portalegre','13':'Porto','14':'Santarém','15':'Setúbal','16':'Viana do Castelo',
  '17':'Vila Real','18':'Viseu'}
 
-CAPITAIS = {'0105':'Aveiro','0202':'Beja','0303':'Braga','0402':'Bragança','0505':'Castelo Branco',
- '0603':'Coimbra','0705':'Évora','0805':'Faro','0909':'Guarda','1010':'Leiria','1106':'Lisboa',
- '1210':'Portalegre','1312':'Porto','1414':'Santarém','1508':'Setúbal','1616':'Viana do Castelo',
+CAPITAIS = {'0105':'Aveiro','0205':'Beja','0303':'Braga','0402':'Bragança','0502':'Castelo Branco',
+ '0603':'Coimbra','0705':'Évora','0805':'Faro','0907':'Guarda','1009':'Leiria','1106':'Lisboa',
+ '1214':'Portalegre','1312':'Porto','1416':'Santarém','1512':'Setúbal','1609':'Viana do Castelo',
  '1714':'Vila Real','1823':'Viseu'}
 
 def slug(s):
@@ -61,6 +61,12 @@ def serie(d, key):
            'c4': r(row['c4_compolit']), 'c5': r(row['c5_utiliza']),
            'bfi': r(row['bfi']), 'rank': int(float(row['ranking']))}
     return out
+
+# cada codigo de CAPITAIS tem de existir e ter o nome esperado
+for cod, nome_cap in CAPITAIS.items():
+    nome_csv = by.get(cod, {}).get(('2025', 'metodo_2025'), {}).get('municipio')
+    if nome_csv != nome_cap:
+        sys.exit(f'ERRO: capital {nome_cap} tem codigo {cod}, que no CSV e {nome_csv!r}')
 
 municipios = []
 for d in sorted(by):
