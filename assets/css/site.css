@@ -398,12 +398,21 @@ footer.ft { background: var(--surface-1); border-top: 1px solid var(--line); pad
 .ft .cite { font-size: .84rem; color: var(--ink-2); max-width: 46ch; }
 /* logos das instituicoes na base do rodape: todas com a mesma altura, alinhadas ao centro,
    sobre branco para se lerem tambem no tema escuro */
-.ft-logos { display: flex; align-items: center; gap: 16px 36px; flex-wrap: wrap;
-  padding: 14px 22px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
-.ft-logos img { display: block; height: 48px; width: auto; max-width: 100%; }
-@media (max-width: 480px) {
-  .ft-logos { justify-content: center; gap: 14px 24px; padding: 14px; }
-  .ft-logos img { height: 38px; }
+.ft-logos { display: flex; align-items: center; justify-content: space-evenly; gap: 16px 28px; flex-wrap: wrap;
+  padding: 16px 22px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+/* alturas ajustadas ao peso visual de cada logotipo: os que tem texto pequeno (PRISMA, Pulsar)
+   precisam de mais altura, os horizontais e largos (Faculdade, UrbinLab) de menos */
+.ft-logos img { display: block; height: auto; width: auto; max-width: 100%; }
+.ft-logos .l-prisma { height: 78px; }
+.ft-logos .l-fa { height: 34px; }
+.ft-logos .l-urb { height: 30px; }
+.ft-logos .l-pulsar { height: 66px; }
+@media (max-width: 700px) {
+  .ft-logos { gap: 14px 24px; padding: 14px; }
+  .ft-logos .l-prisma { height: 60px; }
+  .ft-logos .l-fa { height: 28px; }
+  .ft-logos .l-urb { height: 25px; }
+  .ft-logos .l-pulsar { height: 52px; }
 }
 .ft-base { align-items: center; }
 .ft-base { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line);
